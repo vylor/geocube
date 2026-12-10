@@ -73,7 +73,9 @@ class VectorToCube:
         geobox_maker: :obj:`geocube.geo_utils.geobox.GeoBoxMaker`
             The geobox for the grid to be generated from the vector data.
         fill: float, optional
-            The value to fill in the grid with for nodata. Default is NaN.
+            The value to fill in the grid with for nodata. Only used for numerical
+            data; categorical columns use ``-1`` (mapped to ``"nodata"`` in
+            ``<varname>_categories``) and datetime columns use ``0``. Default is NaN.
         categorical_enums: dict, optional
             A dictionary of all categories for the table columns containing
             categorical data. The categories will be made unique and sorted
